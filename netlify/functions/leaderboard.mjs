@@ -16,19 +16,13 @@ const LB_MAX  = 100;   // leaderboard keeps only the top N
 const SUB_MAX = 5000;  // submissions log is capped (oldest trimmed) to bound storage size
 
 // Shown until real scores arrive, so a fresh deploy isn't empty.
-const SEED = [
-  { name: "Luna", score: 3880 }, { name: "Kai",  score: 3450 },
-  { name: "Mira", score: 3120 }, { name: "Otto", score: 2670 },
-  { name: "Sky",  score: 2310 }, { name: "Remy", score: 1980 },
-  { name: "Juno", score: 1640 }, { name: "Pax",  score: 1290 }
-];
 
 export default async (req, context) => {
   const store = getStore(STORE_NAME);
 
   if (req.method === "GET") {
-    let list = await readDoc(store, KEY_LEADERBOARD, null);
-    if (!Array.isArray(list)) list = SEED.slice();
+    let list = await readDoc(store, KEY_LEADERBOARD, []);
+if (!Array.isArray(list)) list = [];
     const url = new URL(req.url);
     const limit = Math.min(LB_MAX, Math.max(1, parseInt(url.searchParams.get("limit") || "100", 10) || 100));
     return json(list.slice(0, limit));
@@ -53,8 +47,8 @@ export default async (req, context) => {
     const geo = parseGeo(context);
 
     // 1) ranked leaderboard (top N only, unchanged shape so the game client keeps working)
-    let lb = await readDoc(store, KEY_LEADERBOARD, null);
-    if (!Array.isArray(lb)) lb = SEED.slice();
+  let lb = await readDoc(store, KEY_LEADERBOARD, []);
+if (!Array.isArray(lb)) lb = [];
     lb.push({ name, score, ts });
     lb.sort((a, b) => b.score - a.score);
     lb = lb.slice(0, LB_MAX);
