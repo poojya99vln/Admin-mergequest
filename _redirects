@@ -1,0 +1,7 @@
+/api/leaderboard    /.netlify/functions/leaderboard   200
+/api/visit          /.netlify/functions/visit         200
+/api/admin-auth     /.netlify/functions/admin-auth    200
+/api/admin-data     /.netlify/functions/admin-data    200
+/admin              /admin/index.html                 200
+/admin/*            /admin/index.html                 200
+/*                  /index.html                       200

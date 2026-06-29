@@ -1,0 +1,10 @@
+{
+  "name": "merge-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Merge Quest \u2014 balloon merge arcade game with a global leaderboard (Netlify Functions + Blobs).",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
